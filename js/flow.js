@@ -244,7 +244,13 @@ function resetFlow() {
 
   steps.forEach(s => s.classList.remove('active'));
   arrows.forEach(a => a.classList.remove('active'));
-  detail.classList.remove('active');
+  if (detail) {
+    detail.classList.remove('active');
+    const container = document.querySelector('.flow-container');
+    if (container && detail.parentElement !== container) {
+      container.appendChild(detail);
+    }
+  }
 }
 
 /* ---------- Set Active Step ---------- */
@@ -270,6 +276,7 @@ function setActiveStep(index) {
 function showFlowDetail(index) {
   const step = FLOW_STEPS[index];
   const detailEl = document.getElementById('flowDetail');
+  if (!detailEl) return;
 
   detailEl.innerHTML = `
     <h4>
@@ -293,6 +300,19 @@ function showFlowDetail(index) {
       </div>
     </div>
   `;
+
+  const activeStepEl = document.querySelector(`.flow-step[data-index="${index}"]`);
+  if (window.innerWidth <= 768 && activeStepEl) {
+    activeStepEl.after(detailEl);
+    if (!isAutoPlaying) {
+      detailEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  } else {
+    const container = document.querySelector('.flow-container');
+    if (container && (detailEl.parentElement !== container || detailEl.nextElementSibling !== null)) {
+      container.appendChild(detailEl);
+    }
+  }
 
   detailEl.classList.add('active');
 }
