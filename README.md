@@ -1,6 +1,7 @@
 # PSG SAP 온보딩 가이드
 
-> 산업용 가스 기업(PSG)의 SAP ERP 도입을 위한 인터랙티브 교육 웹 가이드
+> 산업용 가스 기업(PSG)의 SAP ERP 도입을 위한 인터랙티브 교육 웹 가이드  
+> **🔗 라이브 데모:** [https://yonghwan-ko02.github.io/for-PSG/](https://yonghwan-ko02.github.io/for-PSG/)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
