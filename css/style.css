@@ -1344,6 +1344,13 @@ section {
     align-items: stretch;
   }
 
+  .flow-steps .flow-detail {
+    margin-top: var(--space-sm);
+    margin-bottom: var(--space-md);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
   .flow-step {
     flex-direction: row;
     gap: var(--space-md);
